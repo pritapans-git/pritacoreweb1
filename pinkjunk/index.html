@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Aesthetic Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/favicon.png" type="image/png">
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../javascript/JSS.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&display=swap" rel="stylesheet">
+
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Pixelify Sans', cursive;
+            color: #333;
+            background-image: url('images/pink-glitter-bg.png');
+            background-repeat: repeat;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(to right, #ffccf9, #f4b8e4);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 2rem;
+            color: #ff66b2;
+            text-shadow: 0 0 10px #fff0f5;
+            margin-bottom: 1rem;
+        }
+        
+        nav {
+            margin-top: 1rem;
+        }
+        
+        nav a {
+            margin: 0 1rem;
+            text-decoration: none;
+            color: #ff66b2;
+            font-weight: bold;
+            position: relative;
+            font-size: 1.1rem;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: #ff66b2;
+            left: 0;
+            bottom: -2px;
+            transition: transform 0.3s;
+            transform: scaleX(0);
+        }
+        
+        nav a:hover::after {
+            transform: scaleX(1);
+        }
+        
+        section {
+            padding: 3rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            color: #ff66b2;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.5);
+        }
+        
+        p {
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .button {
+            display: inline-block;
+            background: #ffc8dd;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            font-family: 'Pixelify Sans', cursive;
+            font-size: 1rem;
+            text-decoration: none;
+            margin-top: 1rem;
+        }
+        
+        .button:hover {
+            border-color: #ff66b2;
+            box-shadow: 0 0 10px #ff66b2;
+            background: #ffb3d9;
+            transform: translateY(-2px);
+        }
+        /* Gallery Styles */
+        
+        .gallery {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .gallery-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            border: 5px solid #ffc8dd;
+            object-fit: cover;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255, 102, 178, 0.2);
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.05);
+            border-color: #ff66b2;
+            box-shadow: 0 8px 16px rgba(255, 102, 178, 0.3);
+        }
+        /* Cute Weather Widget Styles */
+        
+        .weather-container {
+            display: flex;
+            justify-content: center;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            max-width: 900px;
+        }
+        
+        .cute-weather {
+            background: linear-gradient(135deg, #ffd6e7, #ffb3d9);
+            border-radius: 25px;
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 35px 10px rgba(255, 182, 193, 0.4);
+            border: 3px solid #ff85a2;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cute-weather::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.3) 100%);
+            z-index: -1;
+            border-radius: 30px;
+            animation: sparkle 3s infinite;
+        }
+        
+        .weather-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+            color: #ff66b2;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.5);
+        }
+        
+        .weather-header h3 {
+            font-size: 1.2rem;
+            margin: 0;
+        }
+        
+        .weather-emoji {
+            font-size: 1.5rem;
+        }
+        
+        .weather-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            margin: 1.5rem 0;
+        }
+        
+        .weather-icon {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+        
+        .cloud {
+            position: absolute;
+            width: 70px;
+            height: 40px;
+            background: white;
+            border-radius: 50px;
+            top: 20px;
+            left: 15px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cloud::after {
+            content: "";
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            top: -20px;
+            left: 15px;
+        }
+        
+        .sun {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #fff8a5;
+            border-radius: 50%;
+            top: 10px;
+            left: 50px;
+            box-shadow: 0 0 30px #fff8a5;
+            animation: pulse 2s infinite alternate;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+        
+        .sparkle:nth-child(3) {
+            top: 5px;
+            left: 30px;
+            animation-delay: 0.5s;
+        }
+        
+        .sparkle:nth-child(4) {
+            top: 25px;
+            left: 70px;
+            animation-delay: 1s;
+        }
+        
+        .sparkle:nth-child(5) {
+            top: 50px;
+            left: 40px;
+            animation-delay: 1.5s;
+        }
+        
+        .weather-info {
+            text-align: center;
+        }
+        
+        .temperature {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff66b2;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.5rem;
+        }
+        
+        .location,
+        .condition {
+            color: #ff85a2;
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .weather-details {
+            display: flex;
+            justify-content: space-around;
+            margin: 1.5rem 0;
+        }
+        
+        .detail {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            min-width: 70px;
+        }
+        
+        .detail span:first-child {
+            font-size: 1.5rem;
+        }
+        
+        .detail span:last-child {
+            font-size: 0.9rem;
+            color: #ff66b2;
+            margin-top: 0.3rem;
+        }
+        
+        .weather-footer {
+            text-align: center;
+            color: #ff85a2;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        /* Animations */
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.1);
+            }
+        }
+        
+        @keyframes twinkle {
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes sparkle {
+            0% {
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.3;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+        
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+        /* Heart Sparkle Animation */
+        
+        .heart-sparkle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/White_Heart_Symbol.svg/2048px-White_Heart_Symbol.svg.png') no-repeat center center / contain;
+            animation: sparkle 1.5s infinite ease-in-out, floatUp 2s ease-out forwards;
+            pointer-events: none;
+            opacity: 0;
+        }
+        /* Footer */
+        
+        footer {
+            background: #ffccf9;
+            text-align: center;
+            padding: 1.5rem;
+            color: #ff66b2;
+            font-size: 0.9rem;
+            font-family: 'Pixelify Sans', cursive;
+            margin-top: 2rem;
+        }
+        /* Hover Effects */
+        
+        .cute-hover {
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+        
+        .cute-hover:hover {
+            box-shadow: 0 0 25px 8px rgba(255, 153, 204, 0.6);
+            transform: scale(1.03);
+        }
+        /* Smooth Scrolling */
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Responsive Design */
+        
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            nav a {
+                display: block;
+                margin: 0.5rem 0;
+            }
+            .gallery-img {
+                width: 150px;
+                height: 150px;
+            }
+            .cute-weather {
+                max-width: 90%;
+                padding: 1rem;
+            }
+            .temperature {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+        /* Cute Pink Input & Textarea Styles */
+        
+        #guestForm input,
+        #guestForm textarea {
+            font-family: 'Pixelify Sans', cursive;
+            padding: 1rem 1.5rem;
+            border: 3px solid #ffc8dd;
+            border-radius: 25px;
+            background: #fff0f8;
+            font-size: 1rem;
+            color: #ff66b2;
+            resize: none;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 0 10px rgba(255, 153, 204, 0.2);
+            transition: all 0.3s ease;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="%23ffc8dd" opacity="0.08"><path d="M50,30 C60,20 80,20 90,30 C100,40 100,60 90,70 C80,80 60,80 50,70 C40,80 20,80 10,70 C0,60 0,40 10,30 C20,20 40,20 50,30 Z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right bottom;
+            background-size: 30px;
+        }
+        /* Cute hover effect */
+        
+        #guestForm input:hover,
+        #guestForm textarea:hover {
+            background-color: #ffe4f1;
+            border-color: #ff66b2;
+            box-shadow: 0 0 15px rgba(255, 102, 178, 0.4);
+            transform: scale(1.02);
+        }
+        /* Focus effect for typing */
+        
+        #guestForm input:focus,
+        #guestForm textarea:focus {
+            outline: none;
+            background-color: #fff8fc;
+            border-color: #ff66b2;
+            box-shadow: 0 0 20px rgba(255, 102, 178, 0.5);
+            transform: scale(1.03);
+        }
+        /* Focus Effects */
+        
+        #guestForm input:focus,
+        #guestForm textarea:focus {
+            outline: none;
+            border-color: #ff66b2;
+            box-shadow: 0 0 20px rgba(255, 102, 178, 0.6);
+            background: #fff7fb;
+            transform: translateY(-2px) scale(1.02);
+            animation: pulse 0.5s ease;
+        }
+        /* Submit Button */
+        
+        #guestForm button {
+            font-family: 'Pixelify Sans', cursive, sans-serif;
+            background: #ffc8dd;
+            color: white;
+            border-radius: 20px;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 153, 204, 0.3);
+            width: 90%;
+            max-width: 500px;
+            cursor: pointer;
+        }
+        
+        #guestForm button:hover {
+            background: #ffb3d9;
+            box-shadow: 0 0 20px rgba(255, 102, 178, 0.5);
+            transform: scale(1.02);
+        }
+        /* ===== GUEST ENTRIES ===== */
+        
+        #guestEntries {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .guest-entry {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            padding: 1rem;
+            border: 2px solid #ffc8dd;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(255, 182, 193, 0.3);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .guest-entry::before {
+            content: "✧";
+            position: absolute;
+            left: -10px;
+            top: -10px;
+            color: #ff66b2;
+            font-size: 1.2rem;
+        }
+        
+        .guest-name {
+            font-weight: bold;
+            color: #ff66b2;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .guest-message {
+            color: #ff85a2;
+            line-height: 1.4;
+        }
+        
+        .guest-time {
+            font-size: 0.8rem;
+            color: #ff99cc;
+            text-align: right;
+            margin-top: 0.5rem;
+        }
+        /* ===== ANIMATIONS ===== */
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: translateY(-2px) scale(1);
+            }
+            50% {
+                transform: translateY(-2px) scale(1.05);
+            }
+            100% {
+                transform: translateY(-2px) scale(1.02);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>welcome to my dreamy world ✧</h1>
+        <nav>
+            <a href="#about">About Me</a>
+            <a href="#projects">Gallery</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <p>Hi there! I'm prita ♡, who loves all things pink, sparkly, and nostalgic. I build cute, functional websites that feel like digital hugs ♡</p>
+        <p>When I'm not coding, you can find me collecting cute stationery, watching anime, or baking sweet treats!</p>
+    </section>
+
+    <section id="projects">
+        <h2>prita core ♡</h2>
+        <div class="gallery">
+            <img src="../images/lotus.jpeg" alt="Lotus Flower" class="gallery-img">
+            <img src="images/hello-kitty.jpeg" alt="Hello Kitty" class="gallery-img">
+            <img src="images/cute-puppy.png" alt="Cute Puppy" class="gallery-img">
+            <img src="images/pastel-sky.jpg" alt="Pastel Sky" class="gallery-img">
+            <img src="images/kawaii-cake.jpg" alt="Kawaii Cake" class="gallery-img">
+            <img src="images/rainbow-cloud.png" alt="Rainbow Cloud" class="gallery-img">
+        </div>
+    </section>
+
+    <div class="weather-container">
+        <div class="cute-weather cute-hover">
+            <div class="weather-header">
+                <span class="weather-emoji">☁️🌸</span>
+                <h3>Dreamy Weather</h3>
+                <span class="weather-emoji">🌼☁️</span>
+            </div>
+
+            <div class="weather-main">
+                <div class="weather-icon">
+                    <div class="cloud"></div>
+                    <div class="sun"></div>
+                    <div class="sparkle"></div>
+                    <div class="sparkle"></div>
+                    <div class="sparkle"></div>
+                </div>
+
+                <div class="weather-info">
+                    <div class="temperature">28°C</div>
+                    <div class="location">Seasoning City</div>
+                    <div class="condition">Partly Cloudy</div>
+                </div>
+            </div>
+
+            <div class="weather-details">
+                <div class="detail">
+                    <span class="emoji">💨</span>
+                    <span>11 km/h</span>
+                </div>
+                <div class="detail">
+                    <span class="emoji">💧</span>
+                    <span>45%</span>
+                </div>
+                <div class="detail">
+                    <span class="emoji">🌈</span>
+                    <span>32 AQI</span>
+                </div>
+            </div>
+
+            <div class="weather-footer">
+                <span>Have a magical day! ✨</span>
+            </div>
+        </div>
+    </div>
+
+    <section id="music">
+        <h2>My Playlist ♫</h2>
+        <div class="music-player-wrapper">
+            <!-- Vinyl Player -->
+            <div class="vinyl-player" onclick="toggleVinylPlay()">
+                <div id="vinyl" class="vinyl">
+                    <div class="vinyl-rotating"></div>
+                    <div class="vinyl-center"></div>
+                    <div class="vinyl-label">Prita's<br>Mix</div>
+                </div>
+                <div class="turntable">
+                    <div class="turntable-arm"></div>
+                    <div class="turntable-head"></div>
+                </div>
+                <audio id="vinyl-audio" loop></audio>
+                <!-- Removed <source> -->
+            </div>
+
+            <!-- Cute Dropdown Playlist -->
+            <div class="playlist-box">
+                <div class="dropdown-header">
+                    <span class="current-song">Select a song</span>
+                    <span class="dropdown-arrow">▼</span>
+                </div>
+                <ul class="song-list">
+                    <li data-src="../music/yung kai - blue (with MINNIE) [Official Audio].mp3">blue</li>
+                    <li data-src="../music/gone.mp3">Gone</li>
+                    <li data-src="../music/Baby Blue.mp3">Babyblue</li>
+                    <li data-src="../music/Ditto.mp3">Ditto</li>
+                </ul>
+            </div>
+        </div>
+        <p>Click the vinyl to play/pause</p>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdown = document.querySelector('.dropdown-header');
+            const songList = document.querySelector('.song-list');
+            const playlistBox = document.querySelector('.playlist-box');
+            const vinyl = document.getElementById('vinyl');
+            const audio = document.getElementById('vinyl-audio');
+            const arm = document.querySelector('.turntable-arm');
+
+            // Toggle dropdown
+            dropdown.addEventListener('click', function(e) {
+                e.stopPropagation();
+                playlistBox.classList.toggle('active');
+            });
+
+            // Select song
+            document.querySelectorAll('.song-list li').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const src = this.getAttribute('data-src');
+                    const songName = this.textContent.trim();
+                    audio.src = src;
+                    audio.load();
+
+                    document.querySelector('.current-song').textContent = songName;
+                    playlistBox.classList.remove('active');
+
+                    // Auto-play when song is selected
+                    vinyl.classList.add('playing');
+                    arm.style.transform = 'rotate(10deg)';
+                    audio.play().catch(err => {
+                        alert("Please click somewhere on the page to allow playback.");
+                    });
+                });
+            });
+
+            // Close dropdown if clicking elsewhere
+            document.addEventListener('click', () => {
+                playlistBox.classList.remove('active');
+            });
+
+            // Vinyl play toggle
+            window.toggleVinylPlay = function() {
+                if (!audio.src) {
+                    alert("Please select a song first!");
+                    playlistBox.classList.add('active');
+                    return;
+                }
+
+                if (vinyl.classList.contains('playing')) {
+                    vinyl.classList.remove('playing');
+                    audio.pause();
+                    arm.style.transform = 'rotate(-20deg)';
+                } else {
+                    vinyl.classList.add('playing');
+                    audio.play().then(() => {
+                        arm.style.transform = 'rotate(10deg)';
+                    }).catch(err => {
+                        alert("Please interact with the page first!");
+                    });
+                }
+            };
+        });
+    </script>
+
+    <style>
+        /* Vinyl Player Styles */
+        /* Vinyl Player Styles */
+        
+        #music {
+            text-align: center;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            max-width: 500px;
+        }
+        
+        .vinyl-player {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            cursor: pointer;
+        }
+        
+        .vinyl {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            position: absolute;
+            left: 25px;
+            top: 25px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        
+        .vinyl-rotating {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #111 0%, #333 100%);
+            border-radius: 50%;
+            position: relative;
+            animation: spin 2.5s linear infinite;
+            animation-play-state: paused;
+        }
+        
+        .vinyl.playing .vinyl-rotating {
+            animation-play-state: running;
+        }
+        
+        .vinyl-center {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff66b2;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+        
+        .vinyl-label {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.7rem;
+            color: #ff66b2;
+            text-align: center;
+            padding: 10px;
+            box-sizing: border-box;
+            font-family: 'Pixelify Sans', cursive;
+            z-index: 3;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            border: 2px solid #ff66b2;
+        }
+        
+        .turntable {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #ffc8dd;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(255, 102, 178, 0.3);
+        }
+        
+        .turntable-arm {
+            position: absolute;
+            width: 120px;
+            height: 8px;
+            background: #ff85a2;
+            top: 50px;
+            right: 30px;
+            transform-origin: left center;
+            transform: rotate(-20deg);
+            z-index: 4;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .vinyl.playing~.turntable .turntable-arm {
+            transform: rotate(10deg);
+        }
+        
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+
+    <script>
+        function toggleVinylPlay() {
+            const vinyl = document.getElementById('vinyl');
+            const audio = document.getElementById('vinyl-audio');
+
+            if (vinyl.classList.contains('playing')) {
+                // Pause
+                vinyl.classList.remove('playing');
+                audio.pause();
+            } else {
+                // Play
+                vinyl.classList.add('playing');
+                audio.play();
+            }
+        }
+    </script>
+    <style>
+        /* JUST FOR THE GUESTBOOK - won't affect other page elements */
+        
+        #guestbook {
+            background: #fff0f5;
+            border: 3px dashed #ffb3d9;
+            border-radius: 25px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            margin: 2rem auto;
+            /* This auto margin centers horizontally */
+            text-align: center;
+            box-shadow: 0 0 20px rgba(255, 182, 193, 0.3);
+        }
+        
+        #guestbook h2 {
+            color: #ff66b2;
+            font-family: 'Pixelify Sans', cursive;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        #guestForm {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            width: 100%;
+        }
+        
+        #guestForm input,
+        #guestForm textarea,
+        #guestForm button {
+            width: 100%;
+            max-width: 400px;
+            padding: 0.8rem;
+            border: 2px solid #ffc8dd;
+            border-radius: 20px;
+            font-family: 'Pixelify Sans', cursive;
+            background: #fff0f8;
+        }
+        
+        #guestForm button {
+            background: #ffc8dd;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+
+    <div id="guestbook">
+        <h2>Leave a Message</h2>
+        <form id="guestForm">
+            <input type="text" placeholder="Your Name ✧">
+            <textarea placeholder="Write your message here... ♡"></textarea>
+            <button type="submit">Post Message 💌</button>
+        </form>
+    </div>
+    <div id="virtual-pet-container">
+        <div id="virtual-pet">🐱</div>
+        <div id="pet-status">Click me!</div>
+    </div>
+
+    <style>
+        /* ENVELOPE STYLES - SELF-CONTAINED */
+        
+        .envelope-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            width: 100%;
+        }
+        
+        .envelope-container {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            cursor: pointer;
+        }
+        
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+        
+        .envelope:hover {
+            transform: translateY(-5px);
+        }
+        
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffc8dd 0%, #ffc8dd 100%);
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(255, 105, 140, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+        
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #f6aeca;
+            transform-origin: top;
+            transition: transform 0.5s ease;
+            z-index: 3;
+        }
+        
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        
+        .heart {
+            color: white;
+            font-size: 40px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .letter {
+            position: absolute;
+            width: 90%;
+            height: 80%;
+            background: #fff9fb;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            top: 10%;
+            left: 5%;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.5s ease 0.2s;
+            z-index: 10;
+            /* Higher than envelope */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .envelope.open .letter {
+            transform: scale(1) translateY(-150px);
+            opacity: 1;
+        }
+        
+        .letter-header {
+            font-family: 'Reenie Beanie', cursive;
+            font-size: 28px;
+            color: #ff6b8b;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .letter-content {
+            font-family: 'Reenie Beanie', cursive;
+            font-size: 18px;
+            color: #555;
+            line-height: 1.5;
+            text-align: center;
+        }
+        
+        .stamp {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 50px;
+            height: 50px;
+            background: #ff6b8b;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 12px;
+            transform: rotate(15deg);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            font-family: sans-serif;
+            z-index: 4;
+        }
+    </style>
+
+    <div class="envelope-wrapper">
+        <div class="envelope-container">
+            <div class="envelope">
+                <div class="envelope-front">
+                    <div class="heart">✉️</div>
+                    <div class="stamp">LOVE</div>
+                    <div class="envelope-flap"></div>
+                </div>
+                <div class="letter">
+                    <h2 class="letter-header">from prita</h2>
+                    <p class="letter-content">
+                        You light up my world<br> Like glitter and sparkles,<br> This website is my love letter<br> To you, my shining star ✨
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const envelope = document.querySelector('.envelope');
+            if (envelope) {
+                envelope.addEventListener('click', function() {
+                    this.classList.toggle('open');
+                });
+            }
+        });
+    </script>
+
+
+
+    <style>
+        /* POLAROID STACK - ISOLATED STYLES */
+        
+        .polaroid-stack {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 50px auto;
+            max-width: 900px;
+            padding: 20px;
+        }
+        
+        .polaroid-frame {
+            width: 220px;
+            background: white;
+            padding: 15px 15px 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transform: rotate(2deg);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .polaroid-frame:nth-child(even) {
+            transform: rotate(-1deg);
+        }
+        
+        .polaroid-frame:nth-child(3n) {
+            transform: rotate(3deg);
+        }
+        
+        .polaroid-frame:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 105, 140, 0.3);
+            background: #fff9fb;
+        }
+        
+        .polaroid-image {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 10px;
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+        }
+        
+        .polaroid-frame:hover .polaroid-image {
+            border-color: #ffb3d9;
+        }
+        
+        .polaroid-caption {
+            font-family: 'Reenie Beanie', cursive;
+            font-size: 22px;
+            color: #555;
+            text-align: center;
+            padding: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .polaroid-frame:hover .polaroid-caption {
+            color: #ff6b8b;
+        }
+        
+        .polaroid-tape {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 80px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            opacity: 0.8;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        /* PINK HOVER EFFECT */
+        
+        .polaroid-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(255, 182, 193, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .polaroid-frame:hover::before {
+            opacity: 1;
+        }
+    </style>
+
+    <div class="polaroid-stack">
+        <!-- Polaroid 1 -->
+        <div class="polaroid-frame">
+            <div class="polaroid-tape"></div>
+            <div class="polaroid-image" style="background-image: url('https://source.unsplash.com/random/600x600/?happy')"></div>
+            <div class="polaroid-caption">Summer Days</div>
+        </div>
+
+        <!-- Polaroid 2 -->
+        <div class="polaroid-frame">
+            <div class="polaroid-tape"></div>
+            <div class="polaroid-image" style="background-image: url('https://source.unsplash.com/random/600x600/?sunset')"></div>
+            <div class="polaroid-caption">Golden Hour</div>
+        </div>
+
+        <!-- Polaroid 3 -->
+        <div class="polaroid-frame">
+            <div class="polaroid-tape"></div>
+            <div class="polaroid-image" style="background-image: url('https://source.unsplash.com/random/600x600/?flower')"></div>
+            <div class="polaroid-caption">Bloom</div>
+        </div>
+    </div>
+
+    <!-- Include Reenie Beanie font -->
+    <link href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&display=swap" rel="stylesheet">
+
+    <script>
+        // Function to change images easily
+        function changePolaroidImage(polaroidNumber, newImageUrl, newCaption) {
+            const polaroid = document.querySelectorAll('.polaroid-frame')[polaroidNumber - 1];
+            if (polaroid) {
+                polaroid.querySelector('.polaroid-image').style.backgroundImage = `url('${newImageUrl}')`;
+                if (newCaption) {
+                    polaroid.querySelector('.polaroid-caption').textContent = newCaption;
+                }
+            }
+        }
+
+        // Example usage:
+        // changePolaroidImage(1, 'your-image-url.jpg', 'New Caption');
+    </script>
+
+
+
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>Let's be friends ♡ Email me at <a href="mailto:pritapov@gmail.com">pritapov@gmail.com</a></p>
+        <a class="button" href="mailto:pritapov@gmail.com">Send a Love Note ✧</a>
+    </section>
+
+    <footer>
+        <p>© 2025 Prita. Made with pink vibes and sparkle magic ✨</p>
+    </footer>
+
+    <script>
+        // Floating white hearts sparkle
+        const header = document.querySelector('header');
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-sparkle');
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.top = Math.random() * 100 + 'px';
+            heart.style.opacity = 1;
+            header.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+        }
+
+        setInterval(createHeart, 800);
+    </script>
+    <!-- Right before </body> -->
+
+
+</body>
+
+</html>
